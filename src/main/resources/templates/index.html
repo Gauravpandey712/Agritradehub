@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgritradeHub Homepage</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/6b46b3793d.js" crossorigin="anonymous"></script>
+
+  <style>
+    .carousel-caption {
+      position: absolute;
+      top: 60%;
+      transform: translateY(-50%);
+      bottom: initial;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      color: white;
+      max-width: 75%;
+      text-align: center;
+    }
+
+    .carousel-caption h5 {
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .carousel-caption p {
+      font-size: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Card hover effects */
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .card {
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Gallery image hover */
+    .gallery-img {
+      overflow: hidden;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-img img {
+      transition: transform 0.3s ease;
+      width: 100%;
+      display: block;
+    }
+
+    .gallery-img:hover img {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Larger homepage container spacing */
+    main {
+      margin: 2rem auto;
+      max-width: 1200px;
+      padding: 1rem;
+    }
+
+    /* Form styling */
+    .contact-form {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Heading Style */
+    h2 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+  <!-- Carousel Slider -->
+  <div id="carouselExampleCaptions" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/img/hero_5.jpg" class="d-block w-100" alt="Agritrade Hub" />
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Join AgritradeHub and Transform How You Trade</h5>
+          <p>Revolutionizing the Agri Economy with smart tools, real-time updates, and seamless transactions.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/img/hero_4.jpg" class="d-block w-100" alt="Farm to Market" />
+        <div class="carousel-caption d-none d-md-block">
+          <h5>From Your Farm to Bigger Markets – Let Your Harvest Earn More</h5>
+          <p>Expand your reach and get better prices by listing your produce with us.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/img/hero_3.jpg" class="d-block w-100" alt="Farming Community" />
+        <div class="carousel-caption d-none d-md-block">
+          <h5>You Grow It, We Help You Sell It – Faster, Easier, Better</h5>
+          <p>Join thousands of farmers boosting income through online wholesale selling.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- Features Cards -->
+  <section aria-label="Features and benefits" class="mb-5">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-primary h-100" tabindex="0" role="region" aria-labelledby="bestMarketPricesTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-coins fa-lg me-2" aria-hidden="true"></i> <span id="bestMarketPricesTitle">Best Market Prices</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Earn More for Your Produce</h5>
+            <p class="card-text">AgriTradeHub connects you directly to merchants and markets, ensuring transparent and fair pricing for farmers and buyers.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-secondary h-100" tabindex="0" role="region" aria-labelledby="securePlatformTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-user-shield fa-lg me-2" aria-hidden="true"></i> <span id="securePlatformTitle">Secure Platform</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Safe Transactions</h5>
+            <p class="card-text">All payments and personal data are protected with high-end encryption and a secure verification process.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-success h-100" tabindex="0" role="region" aria-labelledby="mobileFriendlyTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-mobile-alt fa-lg me-2" aria-hidden="true"></i> <span id="mobileFriendlyTitle">Mobile Friendly</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Access Anywhere</h5>
+            <p class="card-text">Use AgriTradeHub from your smartphone or desktop and manage your activities and deals with ease—anytime, anywhere.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-danger h-100" tabindex="0" role="region" aria-labelledby="fraudProtectionTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle fa-lg me-2" aria-hidden="true"></i> <span id="fraudProtectionTitle">Fraud Protection</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Verified Users Only</h5>
+            <p class="card-text">All users are identity verified. Trade confidently with trusted farmers and merchants—we've got your back!</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-warning h-100" tabindex="0" role="region" aria-labelledby="sustainableSolutionsTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-seedling fa-lg me-2" aria-hidden="true"></i> <span id="sustainableSolutionsTitle">Sustainable Solutions</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Eco-Friendly Commerce</h5>
+            <p class="card-text">Support sustainable agriculture and eco-friendly practices for a healthy environment and better futures.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="card text-bg-info h-100" tabindex="0" role="region" aria-labelledby="supportHelpTitle">
+          <div class="card-header d-flex align-items-center">
+            <i class="fas fa-info-circle fa-lg me-2" aria-hidden="true"></i> <span id="supportHelpTitle">Support & Help</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">24x7 Customer Care</h5>
+            <p class="card-text">Our support team is always available to solve problems, answer questions, and guide you in every step of trade!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section aria-label="Gallery" class="mb-5">
+    <h2 class="text-center">Gallery</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 1">
+        <img src="images/img/img_sq_8.jpg" alt="Fresh fruits from farm" class="img-fluid rounded shadow-sm" />
+      </div>
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 2">
+        <img src="images/img/img_sq_3.jpg" alt="Vegetables in market" class="img-fluid rounded shadow-sm" />
+      </div>
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 3">
+        <img src="images/img/img_sq_4.jpg" alt="Farmers gathering for trade" class="img-fluid rounded shadow-sm" />
+      </div>
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 4">
+        <img src="images/img/img_sq_5.jpg" alt="Fresh crops" class="img-fluid rounded shadow-sm" />
+      </div>
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 5">
+        <img src="images/img/img_sq_6.jpg" alt="Market stalls" class="img-fluid rounded shadow-sm" />
+      </div>
+      <div class="col gallery-img" tabindex="0" role="img" aria-label="Gallery image 6">
+        <img src="images/img/img_sq_7.jpg" alt="Agricultural produce" class="img-fluid rounded shadow-sm" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" aria-label="Contact Form" class="mb-5">
+    <h2 class="text-center">Contact Us</h2>
+    <form class="contact-form mx-auto" style="max-width: 600px;" method="post" action="/submit-contact" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
+        <input type="text" class="form-control" id="name" name="name" required aria-required="true" placeholder="Your full name" />
+        <div class="invalid-feedback">Please enter your name.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address <span class="text-danger" aria-hidden="true">*</span></label>
+        <input type="email" class="form-control" id="email" name="email" required aria-required="true"
+          placeholder="name@example.com" />
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message <span class="text-danger" aria-hidden="true">*</span></label>
+        <textarea class="form-control" id="message" name="message" rows="5" required aria-required="true"
+          placeholder="Write your message here..."></textarea>
+        <div class="invalid-feedback">Please enter your message.</div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Send Message</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- Bootstrap 5 JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Form validation example (Bootstrap 5)
+  (function () {
+    'use strict';
+    const forms = document.querySelectorAll('form');
+    Array.prototype.slice.call(forms).forEach(function (form) {
+      form.addEventListener(
+        'submit',
+        function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        },
+        false
+      );
+    });
+  })();
+</script>
+
+</body>
+</html>

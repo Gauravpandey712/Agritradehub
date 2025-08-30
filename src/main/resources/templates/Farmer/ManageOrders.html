@@ -1,0 +1,81 @@
+<html th:replace="~{Farmer/Farmerbase::layout(~{::main})}">
+<body>
+<main>
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-header bg-success">
+          <h4 class="text-center text-white m-0 fw-bold">MANAGE YOUR ORDERS</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Sr.no</th>
+                  <th>PRODUCT NAME</th>
+                  <th>PRICE PER UNIT</th>
+                  <th>QUANTITY</th>
+                  <th>TOTAL AMOUNT</th>
+                  <th>MERCHANT NAME</th>
+                  <th>MERCHANT CONTACT</th>
+                  <th>MERCHANT ADDRESS</th>
+                  <th>ORDER DATE</th>
+                  <th>DELIVERY DATE</th>
+                  <th>STATUS</th>
+                  
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="order, srno : ${orderList}">
+                  <td th:text="${srno.index + 1}"></td>
+                  <td th:text="${order.productName}"></td>
+                  <td th:text="${order.pricePerUnit}"></td>
+                  <td th:text="${order.quantity}"></td>
+                  <td th:text="${order.quantity * order.pricePerUnit}"></td>
+                  <td th:text="${order.merchant?.name}"></td>
+                  <td th:text="${order.merchant?.contactNumber}"></td>
+                  <td th:text="${order.merchant?.address}"></td>
+                  <td th:text="${order.orderDate}"></td>
+                  <td>
+                    <span th:if="${order.deliveryDate != null}" th:text="${order.deliveryDate}"></span>
+                    <span th:if="${order.deliveryDate == null}">NO RECORDS</span>
+                  </td>
+                  <td>
+                    <span th:text="${order.orderStatus}" class="fw-bold"></span>
+                  </td>
+                  
+                  <td class="text-center">
+  <a  onclick="return confirm('Are you sure you want to cancel this order')" th:href="@{/Farmer/CancelOrder/{id}(id=${order.id})}"
+      th:if="${order.orderStatus.name() == 'CONFIRMED'}"
+      class="btn btn-danger btn-sm">CANCEL ORDER</a>
+
+  <a th:href="@{/Farmer/DispatchOrder/{id}(id=${order.id})}"
+      th:if="${order.orderStatus.name() == 'CONFIRMED'}"
+      class="btn btn-primary btn-sm">Dispatch ORDER</a>
+
+  <a th:href="@{/Farmer/ConfirmOrder/{id}(id=${order.id})}"
+      th:if="${order.orderStatus.name() == 'DISPATCHED'}"
+      class="btn btn-success btn-sm">Deliver ORDER</a>
+
+  <span th:if="${order.orderStatus.name() == 'DELIVERED'}" style="font-size:22px;">✔</span>
+  <span th:if="${order.orderStatus.name() == 'CANCELLED'}" style="font-size:22px;">×</span>
+</td>
+                  
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <style>
+      th, td {
+        white-space: nowrap;
+      }
+    </style>
+  </div>
+</main>
+</body>
+</html>

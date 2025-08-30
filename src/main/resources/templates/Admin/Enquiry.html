@@ -1,0 +1,59 @@
+ 
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+<main>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card-header bg-success">
+                <h4 class="text-center text-white fw-bold m-0">Manage Enquiries</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="Example">
+                        <thead>
+                            <tr>
+                                <th>Sr.no</th>
+                                <th>Name</th>
+                                <th>Contact No</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Address</th>
+                                <th>Enquiry Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="enquiry, srno : ${enquiryList}">
+                                <td class="text-center" th:text="${srno.index + 1}"></td>
+                                <td th:text="${enquiry.name}"></td>
+                                <td th:text="${enquiry.contactNo}"></td>
+                                <td th:text="${enquiry.email}"></td>
+                                <td th:text="${enquiry.subject}"></td>
+                                <td th:text="${enquiry.message}"></td>
+                                <td th:text="${enquiry.address}"></td>
+                                <td th:text="${#temporals.format(enquiry.enquiryDate, 'dd-MM-yyyy HH:mm')}"></td>
+                                <td>
+                                    <span th:if="${enquiry.status == 'PENDING'}"
+                                          class="badge bg-warning text-dark" th:text="${enquiry.status}"></span>
+                                    <span th:if="${enquiry.status == 'RESOLVED'}"
+                                          class="badge bg-success" th:text="${enquiry.status}"></span>
+                                    <span th:if="${enquiry.status == 'CLOSED'}"
+                                          class="badge bg-danger" th:text="${enquiry.status}"></span>
+                                </td>
+                                <td>
+                                    <a th:href="@{'/enquiry/view/' + ${enquiry.id}}" class="btn btn-info btn-sm">View</a>
+                                    <a th:href="@{'/enquiry/delete/' + ${enquiry.id}}" class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this enquiry?');">Delete</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

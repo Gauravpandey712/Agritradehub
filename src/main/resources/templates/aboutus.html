@@ -1,0 +1,212 @@
+<html th:replace="~{base::layout(~{::main})}">
+<body>
+
+<main class="py-5">
+
+    <!-- About the Client -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">About the Client</h2>
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h4 class="fw-bold">Hukmawati Cold Storage Private Limited</h4>
+                <p>
+                    Based in <strong>Barabanki, Uttar Pradesh</strong>, Hukmawati Cold Storage is a leading 
+                    agricultural storage provider. The company offers state-of-the-art cold storage 
+                    facilities to support farmers in preserving their produce and reducing post-harvest losses.
+                </p>
+                <p>
+                    Their commitment to <strong>modernizing agri-logistics</strong> aligns with the goals of the 
+                    AgriTrade Hub project, making them an <strong>ideal implementation partner</strong> for 
+                    empowering farmers and building sustainable food systems.
+                </p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img th:src="@{https://5.imimg.com/data5/SELLER/Default/2022/6/HT/OD/QG/153055685/industrial-cold-storage-500x500.jpg}" alt="Cold Storage" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="container text-center mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">🌱 Our Vision & Mission</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h4 class="fw-bold text-success">Our Vision</h4>
+                <p>
+                    To modernize agricultural trade with technology, empowering farmers to achieve fair pricing 
+                    while providing merchants access to fresh, high-quality produce.
+                </p>
+                <h4 class="fw-bold text-success mt-4">Our Mission</h4>
+                <p>
+                    To eliminate middlemen, ensure transparent transactions, deliver quick payments, 
+                    and build a sustainable, efficient agri-trade ecosystem.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">🎯 Our Objectives</h2>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">✅ Farmers can list & manage their produce ensuring fair pricing & quick payments.</li>
+            <li class="list-group-item">✅ Merchants can browse available stock, place orders, and track deliveries easily.</li>
+            <li class="list-group-item">✅ Admin can monitor overall operations & resolve disputes efficiently.</li>
+        </ul>
+    </div>
+
+    <!-- Features -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">⚙️ Key Features</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>🌐 Centralized Platform</h5>
+                    <p>One-stop solution for farmers & merchants.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>💳 Secure Payments</h5>
+                    <p>Automated transactions & digital invoicing.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>📦 Stock Management</h5>
+                    <p>Farmers can monitor inventory in real-time.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>📊 Reports & Analytics</h5>
+                    <p>Helps both farmers & merchants make better decisions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problems -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">❌ Problems in Existing System</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 border-danger shadow-sm"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <div class="fs-1">💰</div>
+                    <h5 class="fw-bold mt-2">Price Exploitation</h5>
+                    <p>Middlemen reduce farmers’ profits.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 border-danger shadow-sm"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <div class="fs-1">⏳</div>
+                    <h5 class="fw-bold mt-2">Delayed Payments</h5>
+                    <p>Farmers receive payments late.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 border-danger shadow-sm"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <div class="fs-1">📂</div>
+                    <h5 class="fw-bold mt-2">No Records</h5>
+                    <p>No centralized transaction records.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 border-danger shadow-sm"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <div class="fs-1">⚠️</div>
+                    <h5 class="fw-bold mt-2">Fraud & Errors</h5>
+                    <p>Manual errors and fraud affect trust.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solutions -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">✅ Our Proposed Solution</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>📲 Digital Marketplace</h5>
+                    <p>Fully automated agri-trade platform.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>🔐 Secure Transactions</h5>
+                    <p>Transparent & reliable payments.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>📈 Real-time Tracking</h5>
+                    <p>Instant stock & order status updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Future Scope -->
+    <div class="container mb-5">
+        <h2 class="text-center text-success fw-bold mb-4">🚀 Future Scope</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>🤖 AI Integration</h5>
+                    <p>Price prediction & demand analysis.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>📱 Mobile App</h5>
+                    <p>Access platform anytime, anywhere.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>🔗 Blockchain</h5>
+                    <p>Enhanced security & traceability.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-3 shadow-sm border"
+                     onmouseover="this.classList.add('bg-success-subtle','text-success','border-success','shadow-lg');"
+                     onmouseout="this.classList.remove('bg-success-subtle','text-success','border-success','shadow-lg');">
+                    <h5>🌍 Global Expansion</h5>
+                    <p>Enable international trade opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

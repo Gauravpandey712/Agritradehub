@@ -1,0 +1,71 @@
+<html th:replace=~{Merchant/Merchantbase::layout(~{::main})}>
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="card">
+					<div class="card-header bg-success">
+						<h4 class="text-centre text-white m-0 fw-bold"></h4>
+					</div>
+					<div class="card-body">
+						<div class="table-respnsive">
+							<table class="table table-bordered">
+								<thead>
+									<tr>
+										<th>Sr.no</th>
+										<th>PRODUCT NAME</th>
+										<th>PRICE PER UNIT</th>
+										<th>QUANTITY</th>
+										<th>TOTAL AMOUNT</th>
+										<th>FARMER NAME</th>
+										<th>FARMER CONTACT</th>
+										<th>ORDER DATE</th>
+										<th>DELIVERY DATE</th>
+										<th>ACTION</th>
+
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="order,srno :${orderList}">
+										<td th:text="${srno.index+1}"></td>
+										<td th:text="${order.productName}"></td>
+										<td th:text="${ order.pricePerUnit}"></td>
+										<td th:text="${order.quantity}"></td>
+										<td th:text="${order.quantity * order.pricePerUnit}"></td>
+										<td th:text="${order.farmer.name}"></td>
+										<td th:text="${order.farmer.contactNumber}"></td>
+										<td th:text="${#temporals.format(order.orderDate,'dd-MM-yyyy HH:mm')}"></td>
+										<td>
+										<span th:text="${order.deliveryDate}">
+										</span>
+										<span th:if="${order.deliveryDate ==null}"> NO RECORDS</span>
+										</td>
+										<td>
+										<span th:text="${order.orderStatus}" class="fw-bold"></span>
+										</td>
+										<td>
+										<a onclick="return confirm('Are you sure youn ant to cancel this order')" th:href="@{CancelOrder(id = ${order.id})}"  th:if="${order.orderStatus.name() =='CONFIRMED'}" class="btn btn-danger btn-sm"  >CANCEL ORDER</a>
+										<span th:if="${order.orderStatus.name()=='DISPATCHED'}"style="font-size:25px;">🚚 </span>
+										
+										<span th:if="${order.orderStatus.name()=='DELIVERED'}" style="font-size:22px;">✔ </span>
+										<span th:if="${order.orderStatus.name()=='CANCELLED'}" style="font-size:22px;">×</span>
+										</td>
+
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			<style>
+			td.th{
+			white-space:nowrap;
+			}
+			
+			
+			
+			</style>
+	</main>
+</body>
+</html>

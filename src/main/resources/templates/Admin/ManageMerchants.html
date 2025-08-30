@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<body>
+<main>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card-header bg-success">
+                <h4 class="text-center text-white fw-bold m-0">Manage Merchants</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="Example">
+                        <thead>
+                            <tr>
+                                <th>Sr.no</th>
+                                <th>Profile Pic</th>
+                                <th>Name</th>
+                                <th>Contact Number</th>
+                                <th>Email</th>
+                                <th>Aadhar No</th>
+                                <th>Pancard No</th>
+                                <th>Address</th>
+                                <th>Reg. Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="merchant, srno : ${merchantList}">
+                                <td class="text-center" th:text="${srno.index + 1}"></td>
+                                <td>
+                                    <img th:if="${merchant.profilePic != null}" th:src="@{'/ProfilePic/' + ${merchant.profilePic}}" alt="Profile" width="40" class="img-circle">
+                                    <img th:if="${merchant.profilePic == null}" src="../assets/img/profile2.jpg" alt="Profile" width="40" class="img-circle">
+                                </td>
+                                <td th:text="${merchant.name}"></td>
+                                <td th:text="${merchant.contactNumber}"></td>
+                                <td th:text="${merchant.email}"></td>
+                                <td th:text="${merchant.aadharNumber}"></td>
+                                <td th:text="${merchant.pancardNumber}"></td>
+                                <td th:text="${merchant.address}"></td>
+                                <td th:text="${merchant.regDate}"></td>
+                                <td th:text="${merchant.status}"></td>
+                                <td>
+                                    <a th:if="${merchant.status.name() == 'PENDING'}" th:href="@{MerchantStatus(id=${merchant.id})}" class="btn btn-warning btn-sm" th:text="${merchant.status}"></a>
+                                    <a th:if="${merchant.status.name() == 'VERIFIED'}" th:href="@{MerchantStatus(id=${merchant.id})}" class="btn btn-success btn-sm" th:text="${merchant.status}"></a>
+                                    <a th:if="${merchant.status.name() == 'DISABLED'}" th:href="@{MerchantStatus(id=${merchant.id})}" class="btn btn-danger btn-sm" th:text="${merchant.status}"></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<html th:replace="~{Merchant/Merchantbase :: layout(~{::main})}">
+
+  <body>
+   <main>
+    <div class="row"> 
+      <div class="col-sm-2 bg-white border-left p-2">
+           <ul class="list-group">
+               <li class="list-group-item" th:classappend="${selectedCategory == null}? 'active' : '' "> 
+                <a th:href="@{Dashboard}" class="text-decoration-none d-block" th:classappend="${selectedCategory==null}? 'text-white' : ''">All</a>
+               </li>
+                <li class="list-group-item" th:each="cate : ${categories}" th:classappend="${selectedCategory == cate.categoryName} ? 'active' : ''">
+                  <a th:href="@{Dashboard(category=${cate.categoryName})}" class="text-decoration-none d-block" th:classappend="${selectedCategory == cate.categoryName}? 'text-white' : ''" th:text="${cate.categoryName}"></a>
+                </li>
+           </ul>
+      </div>
+      <div class="col-sm-10">
+        <div class="row">
+             <div class="col-sm-3" th:each="product : ${productList}">
+                <div class="card">
+                   <img th:src="@{'/ProductImage/' + ${product.productImage}}" class="card-img-top p-2" alt="...">
+                     <div class="card-body">
+                       <h5 class="card-title" th:text="${'Product : '+product.productName}">Card title</h5>
+                       <p class="card-text"> <span>Product Price :</span> <span class="text-danger" th:text="${product.pricePerUnit + 'Rs.'}"></span> </p>
+                        <p> Quantity : <span th:text=${product.quantity} class="text-primary"></span>
+                        <span th:text="${product.status}" class="fw-bold" th:classappend="${product.status.name()=='AVALIABLE'}? 'text-success' :'text-danger' "> 
+                        
+                        </span> </p>
+                        <p>Sold By : <span th:text=${product.farmer.name} class="text-success fw-bold"></span> </p>
+                     <a th:href="@{/Merchant/BuyProduct(id=${product.id})}" class="btn btn-success d-block">Buy Product</a>
+                     
+                     </div>
+                </div>
+          </div>
+        </div>
+           
+           <div class="row" th:if="${productList.size() == 0}">
+              <div class="col-sm-11 mx-auto bg-white p-2 text-center pt-4 " style="border-radius: 10px;"> 
+                <h5>There is Products Available in This <span th:text="${selectedCategory}"></span> Category</h5>
+              </div>
+           </div>
+        
+      </div>
+    </div>
+   </main>
+  </body>
+
+</html>

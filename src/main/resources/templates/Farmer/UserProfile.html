@@ -1,0 +1,82 @@
+<html th:replace="~{Farmer/Farmerbase::layout(~{::main})}">
+<body>
+  <main>
+    <div class="row">
+      <div class="col-sm-11 mx-auto">
+        <div class="card p-3 pt-4">
+
+          <div class="row px-3">
+            <div class="col-sm-6 pt-4">
+              <h5 class="text-white m-0 fw-bold">
+                Welcome, <span class="text-primary" th:text="${farmer.name}"></span>
+              </h5>
+              <p>View and manage your profile from here</p>
+            </div>
+            <div class="col-sm-6 text-end">
+              <img class="rounded-circle" alt="image not found"
+                   th:src="@{'/ProfilePicture/' + ${farmer.profilePic}}"
+                   th:if="${farmer.profilePic != null}" style="height:60px; width:60px" />
+              <img alt="image not found" src="../assets/img/user_img.jpg"
+                   th:if="${farmer.profilePic == null}" style="width: 60px;" />
+              <p th:text="${farmer.contactNumber}"></p>
+              <p th:text="${farmer.email}"></p>
+            </div>
+          </div>
+
+          <div class="col-sm-11 mx-auto mt-4">
+            <div class="card p-3">
+              <div class="row">
+
+                <div class="col-sm-5">
+                  <img alt="image not found"
+                       th:src="@{'/ProfilePicture/' + ${farmer.profilePic}}"
+                       th:if="${farmer.profilePic != null}" style="height:120px; width:120px; border-radius: 50%;" />
+                  <img alt="image not found" src="../assets/img/user_img.jpg"
+                       th:if="${farmer.profilePic == null}" style="width:120px; border-radius: 50%;" />
+                </div>
+
+              </div>
+
+              <div class="row mt-3">
+                <form method="post" enctype="multipart/form-data" th:action="@{/farmer/updateProfile}">
+                  <!-- Add your file input and submit button here -->
+                  <div class="mb-3">
+                    <label for="profilePic" class="form-label">Update Profile Picture</label>
+                    <input class="form-control" type="file" id="profilePic" name="profilePic" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Update Picture</button>
+                </form>
+              </div>
+
+              <h6 class="text-center pt-3">Your Personal Data</h6>
+              <table class="table table-bordered">
+                <tr>
+                  <th>Name</th>
+                  <td th:text="${farmer.name}"></td>
+                </tr>
+                <tr>
+                  <th>Contact No</th>
+                  <td th:text="${farmer.contactNumber}"></td>
+                </tr>
+                <tr>
+                  <th>Aadhar Number</th>
+                  <td th:text="${farmer.aadhar}"></td>
+                </tr>
+                <tr>
+                  <th>PAN Card</th>
+                  <td th:text="${farmer.pancardNumber}"></td>
+                </tr>
+                <tr>
+                  <th>Address</th>
+                  <td th:text="${farmer.address}"></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
